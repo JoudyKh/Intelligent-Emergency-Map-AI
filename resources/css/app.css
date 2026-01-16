@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+
+
+
+/* ========== الأنيميشن المخصصة للإنذار ========== */
+@keyframes pulse-alert {
+    0%, 100% {
+      opacity: 0.2;
+      transform: scale(0.9);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.15);
+      box-shadow: 0 0 40px rgba(239, 68, 68, 0.8);
+    }
+  }
+  
+  /* إضافة الكلاس المخصص */
+  .animate-pulse-alert {
+    animation: pulse-alert 3s ease-in-out infinite;
+  }
+
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+
+  @keyframes slideLeft {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(0%); }
+  }
+  .animate-slide-left {
+    animation: slideLeft 900ms cubic-bezier(.22,.9,.12,1) forwards;
+  }
+
+
+  .glowing-icon {
+    filter: drop-shadow(0 0 8px #FFD700);
+    animation: glow 1.5s infinite ease-in-out;
+    transition: transform 0.3s ease;
+  }
+
+  .glowing-icon:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px #FFD700);
+  }
+
+  @keyframes glow {
+    0%   { filter: drop-shadow(0 0 6px #FFD700); }
+    50%  { filter: drop-shadow(0 0 15px #FFD700); }
+    100% { filter: drop-shadow(0 0 6px #FFD700); }
+  }
+
+html {
+    scroll-behavior: smooth;
+}
